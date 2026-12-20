@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MATHVERSE – Enter the Universe. Master Mathematics.</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Particle Canvas Background -->
+  <canvas id="starCanvas"></canvas>
+
+  <!-- ========== ONBOARDING / LOGIN ========== -->
+  <div id="screen-onboarding" class="screen active">
+    <div class="onboard-card">
+      <div class="logo-area">
+        <div class="logo-icon">∫</div>
+        <h1 class="game-title">MATHVERSE</h1>
+        <p class="tagline">Enter the Universe. Master Mathematics.</p>
+      </div>
+      <form id="onboard-form">
+        <div class="form-group">
+          <label for="player-name">Your Name</label>
+          <input type="text" id="player-name" placeholder="Enter your name" maxlength="20" required autocomplete="off" />
+        </div>
+        <div class="form-group">
+          <label>Education Category</label>
+          <div class="toggle-group" id="edu-category">
+            <button type="button" class="toggle-btn active" data-cat="school">School (Class 1–12)</button>
+            <button type="button" class="toggle-btn" data-cat="engineering">Engineering</button>
+          </div>
+        </div>
+        <div id="school-options" class="edu-options">
+          <div class="form-group">
+            <label for="class-select">Class / Grade</label>
+            <select id="class-select">
+              <option value="1">Class 1</option>
+              <option value="2">Class 2</option>
+              <option value="3">Class 3</option>
+              <option value="4">Class 4</option>
+              <option value="5">Class 5</option>
+              <option value="6">Class 6</option>
+              <option value="7">Class 7</option>
+              <option value="8">Class 8</option>
+              <option value="9">Class 9</option>
+              <option value="10">Class 10</option>
+              <option value="11">Class 11</option>
+              <option value="12" selected>Class 12</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="board-select">Curriculum / Board</label>
+            <select id="board-select">
+              <option value="cbse">CBSE / NCERT</option>
+              <option value="icse">ICSE</option>
+              <option value="msb">Maharashtra State Board</option>
+              <option value="other">Other / International</option>
+            </select>
+          </div>
+        </div>
+        <div id="eng-options" class="edu-options" style="display:none;">
+          <div class="form-group">
+            <label for="year-select">Year</label>
+            <select id="year-select">
+              <option value="1">First Year Engineering</option>
+              <option value="2">Second Year Engineering</option>
+              <option value="3">Third Year Engineering</option>
+              <option value="4">Final Year Engineering</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="branch-select">Branch</label>
+            <select id="branch-select">
+              <option value="cse">Computer Science / IT</option>
+              <option value="mech">Mechanical</option>
+              <option value="civil">Civil</option>
+              <option value="elec">Electrical / Electronics</option>
+              <option value="chem">Chemical</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="sem-select">Semester</label>
+            <select id="sem-select">
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-large">Enter the Universe ▶</button>
+      </form>
+      <p class="footer-note">Progress is saved locally on your device.</p>
+    </div>
+  </div>
+
+  <!-- ========== MAIN GAME SHELL ========== -->
+  <div id="screen-main" class="screen">
+    <!-- Top Bar -->
+    <header class="top-bar">
+      <div class="player-info" id="player-info">
+        <div class="avatar" id="avatar">M</div>
+        <div class="player-meta">
+          <div class="player-name" id="display-name">Player</div>
+          <div class="player-level">Lv. <span id="display-level">1</span></div>
+          <div class="xp-bar"><div class="xp-fill" id="xp-fill"></div></div>
+          <div class="xp-text"><span id="xp-current">0</span> / <span id="xp-next">100</span> XP</div>
+        </div>
+      </div>
+      <div class="top-center">
+        <h1 class="main-logo">MATHVERSE</h1>
+        <p class="main-tagline">Enter the Universe. Master Mathematics.</p>
+      </div>
+      <div class="top-right">
+        <div class="currency">
+          <span class="coin">🪙 <span id="coin-count">0</span></span>
+          <span class="star">⭐ <span id="star-count">0</span></span>
+        </div>
+        <button class="icon-btn" id="btn-audio" title="Toggle Sound">🔊</button>
+        <button class="icon-btn" id="btn-music" title="Toggle Music">🎵</button>
+      </div>
+    </header>
+
+    <div class="main-layout">
+      <!-- Side Navigation -->
+      <nav class="side-nav" id="side-nav">
+        <button class="nav-item active" data-view="home"><span class="nav-icon">🏠</span> Home</button>
+        <button class="nav-item" data-view="worldmap"><span class="nav-icon">🌐</span> World Map</button>
+        <button class="nav-item" data-view="formulas"><span class="nav-icon">📘</span> Formula Library</button>
+        <button class="nav-item" data-view="notebook"><span class="nav-icon">📓</span> Math Notebook</button>
+        <button class="nav-item" data-view="daily"><span class="nav-icon">📅</span> Daily Challenge</button>
+        <button class="nav-item" data-view="revision"><span class="nav-icon">🔄</span> Revision Mode</button>
+        <button class="nav-item" data-view="leaderboard"><span class="nav-icon">🏆</span> Leaderboard</button>
+        <button class="nav-item" data-view="achievements"><span class="nav-icon">🎖️</span> Achievements</button>
+        <button class="nav-item" data-view="performance"><span class="nav-icon">📊</span> Performance</button>
+        <button class="nav-item" data-view="mistakes"><span class="nav-icon">❌</span> Mistake Notebook</button>
+        <button class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span> Settings</button>
+      </nav>
+
+      <!-- Content Area -->
+      <main class="content-area" id="content-area">
+        <!-- HOME VIEW -->
+        <section id="view-home" class="view active">
+          <div class="home-hero">
+            <div class="hero-character">
+              <div class="char-avatar" id="hero-avatar">🧙‍♀️</div>
+              <p class="char-name" id="hero-name">Explorer</p>
+            </div>
+            <div class="hero-stats">
+              <div class="stat-card">
+                <div class="stat-value" id="stat-worlds">0 / 0</div>
+                <div class="stat-label">Worlds</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="stat-levels">0 / 0</div>
+                <div class="stat-label">Levels</div>
+              </div>
+              <div class="stat-card">
+                <div class="stat-value" id="stat-formulas">0</div>
+                <div class="stat-label">Formulas</div>
+              </div>
+              <div class="stat-card progress-ring-card">
+                <div class="progress-ring" id="overall-progress">
+                  <svg viewBox="0 0 36 36">
+                    <defs>
+                      <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#9b5cff"/>
+                        <stop offset="100%" stop-color="#ff4ecd"/>
+                      </linearGradient>
+                    </defs>
+                    <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                    <path class="ring-fill" id="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                  </svg>
+                  <span class="ring-text" id="ring-text">0%</span>
+                </div>
+                <div class="stat-label">Overall</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-actions">
+            <button class="qa-btn" data-action="worldmap">🗺️ Continue Adventure</button>
+            <button class="qa-btn" data-action="daily">📅 Today's Challenge</button>
+            <button class="qa-btn" data-action="formulas">📘 Formula Power-Ups</button>
+            <button class="qa-btn" data-action="revision">🔄 Revision Mode</button>
+          </div>
+
+          <div class="today-challenge-card" id="home-daily">
+            <h3>📅 Today's Challenge</h3>
+            <p id="daily-desc">Solve 3 equations</p>
+            <div class="daily-rewards">+200 XP &nbsp; +50 🪙</div>
+            <button class="btn btn-accent" id="btn-play-daily">Play Now ▶</button>
+          </div>
+
+          <div class="feature-grid">
+            <button class="feature-card" data-view="boss">
+              <span class="fc-icon">🐉</span>
+              <span>Boss Battle</span>
+            </button>
+            <button class="feature-card" data-view="formulas">
+              <span class="fc-icon">✨</span>
+              <span>Formula Power-Ups</span>
+            </button>
+            <button class="feature-card" data-view="achievements">
+              <span class="fc-icon">🏆</span>
+              <span>Achievement Gallery</span>
+            </button>
+            <button class="feature-card" data-view="performance">
+              <span class="fc-icon">📈</span>
+              <span>Performance Analytics</span>
+            </button>
+            <button class="feature-card" data-view="mistakes">
+              <span class="fc-icon">📕</span>
+              <span>Mistake Notebook</span>
+            </button>
+          </div>
+
+          <div class="unlock-banner">
+            <div class="unlock-text">
+              <h3>Unlock the Power of Maths!</h3>
+              <p>Explore • Learn • Grow</p>
+            </div>
+            <button class="btn btn-gold" data-action="worldmap">Start Adventure ▶</button>
+          </div>
+        </section>
+
+        <!-- WORLD MAP VIEW -->
+        <section id="view-worldmap" class="view">
+          <h2 class="view-title">🌐 Mathematical Universe</h2>
+          <p class="view-subtitle" id="map-subtitle">Select a world to begin your journey</p>
+          <div class="world-map" id="world-map">
+            <!-- Worlds injected by JS -->
+          </div>
+        </section>
+
+        <!-- WORLD DETAIL / LEVELS -->
+        <section id="view-worlddetail" class="view">
+          <button class="btn btn-back" id="btn-back-map">← Back to Map</button>
+          <div class="world-header" id="world-header">
+            <h2 id="world-title">World</h2>
+            <p id="world-desc">Description</p>
+            <div class="world-progress-bar"><div class="wpb-fill" id="world-progress-fill"></div></div>
+            <span id="world-progress-text">0 / 10</span>
+          </div>
+          <div class="levels-grid" id="levels-grid">
+            <!-- Levels injected -->
+          </div>
+        </section>
+
+        <!-- QUIZ / LEVEL PLAY -->
+        <section id="view-quiz" class="view">
+          <div class="quiz-top">
+            <button class="btn btn-back" id="btn-pause">⏸ Pause</button>
+            <div class="quiz-meta">
+              <span id="quiz-world-name">World</span> • Level <span id="quiz-level-num">1</span>
+            </div>
+            <div class="quiz-progress">
+              <span id="q-current">1</span>/<span id="q-total">5</span>
+            </div>
+          </div>
+          <div class="quiz-timer" id="quiz-timer-wrap" style="display:none;">
+            <div class="timer-bar"><div class="timer-fill" id="timer-fill"></div></div>
+            <span id="timer-text">30s</span>
+          </div>
+          <div class="question-card" id="question-card">
+            <div class="q-difficulty" id="q-difficulty">Easy</div>
+            <div class="q-topic" id="q-topic">Topic</div>
+            <h3 class="q-text" id="q-text">Question text</h3>
+            <div class="options" id="options">
+              <!-- Options injected -->
+            </div>
+            <div class="hint-area" id="hint-area" style="display:none;">
+              <p id="hint-text"></p>
+            </div>
+            <div class="quiz-actions">
+              <button class="btn btn-secondary" id="btn-hint">💡 Hint (10 🪙)</button>
+              <button class="btn btn-secondary" id="btn-skip">Skip</button>
+            </div>
+          </div>
+          <div class="feedback-overlay" id="feedback-overlay">
+            <div class="feedback-content" id="feedback-content"></div>
+          </div>
+        </section>
+
+        <!-- BOSS BATTLE -->
+        <section id="view-boss" class="view">
+          <div class="boss-intro" id="boss-intro">
+            <div class="boss-avatar" id="boss-avatar">🐉</div>
+            <h2 id="boss-name">Boss Name</h2>
+            <p id="boss-desc">Challenge description</p>
+            <div class="boss-health-bar">
+              <div class="bh-fill" id="boss-health"></div>
+            </div>
+            <p class="boss-hp-text"><span id="boss-hp">100</span> HP</p>
+            <button class="btn btn-danger btn-large" id="btn-start-boss">Begin Battle ▶</button>
+          </div>
+          <div class="boss-quiz" id="boss-quiz" style="display:none;">
+            <!-- Reuses quiz structure via JS -->
+          </div>
+          <div class="boss-victory" id="boss-victory" style="display:none;">
+            <div class="victory-anim">🏆</div>
+            <h2>Victory!</h2>
+            <p id="victory-text">You defeated the boss!</p>
+            <div class="victory-rewards" id="victory-rewards"></div>
+            <button class="btn btn-primary" id="btn-boss-continue">Continue</button>
+          </div>
+        </section>
+
+        <!-- FORMULA LIBRARY -->
+        <section id="view-formulas" class="view">
+          <h2 class="view-title">📘 Formula Library</h2>
+          <div class="search-bar">
+            <input type="text" id="formula-search" placeholder="Search formulas, topics, chapters..." />
+            <button class="btn btn-icon" id="btn-clear-search">✕</button>
+          </div>
+          <div class="formula-filters">
+            <select id="formula-chapter-filter">
+              <option value="all">All Chapters</option>
+            </select>
+            <button class="btn btn-secondary" id="btn-bookmarks-only">⭐ Bookmarks</button>
+          </div>
+          <div class="formula-list" id="formula-list">
+            <!-- Formulas injected -->
+          </div>
+        </section>
+
+        <!-- MATH NOTEBOOK -->
+        <section id="view-notebook" class="view">
+          <h2 class="view-title">📓 Math Notebook</h2>
+          <p class="view-subtitle">Your personal collection of saved formulas & notes</p>
+          <div class="notebook-area">
+            <textarea id="notebook-text" placeholder="Write notes, important formulas, or observations here..."></textarea>
+            <button class="btn btn-primary" id="btn-save-notebook">Save Notes</button>
+          </div>
+          <div class="saved-formulas" id="saved-formulas-list"></div>
+        </section>
+
+        <!-- DAILY CHALLENGE -->
+        <section id="view-daily" class="view">
+          <h2 class="view-title">📅 Daily Challenge</h2>
+          <div class="daily-card" id="daily-card">
+            <p id="daily-full-desc">Complete today's special challenge for bonus rewards!</p>
+            <div class="daily-meta">
+              <span>Reward: <strong>+200 XP</strong> & <strong>+50 🪙</strong></span>
+              <span id="daily-status">Available</span>
+            </div>
+            <button class="btn btn-accent btn-large" id="btn-start-daily">Start Challenge ▶</button>
+          </div>
+        </section>
+
+        <!-- REVISION MODE -->
+        <section id="view-revision" class="view">
+          <h2 class="view-title">🔄 Revision Mode</h2>
+          <p class="view-subtitle">Practise completed chapters without time pressure</p>
+          <div class="revision-list" id="revision-list"></div>
+        </section>
+
+        <!-- LEADERBOARD -->
+        <section id="view-leaderboard" class="view">
+          <h2 class="view-title">🏆 Leaderboard</h2>
+          <p class="view-subtitle">Local demo rankings (sample + your score)</p>
+          <div class="leaderboard" id="leaderboard-list"></div>
+        </section>
+
+        <!-- ACHIEVEMENTS -->
+        <section id="view-achievements" class="view">
+          <h2 class="view-title">🎖️ Achievement Gallery</h2>
+          <div class="achievements-grid" id="achievements-grid"></div>
+        </section>
+
+        <!-- PERFORMANCE -->
+        <section id="view-performance" class="view">
+          <h2 class="view-title">📊 Performance Analytics</h2>
+          <div class="perf-summary" id="perf-summary"></div>
+          <div class="perf-chapters" id="perf-chapters"></div>
+        </section>
+
+        <!-- MISTAKE NOTEBOOK -->
+        <section id="view-mistakes" class="view">
+          <h2 class="view-title">❌ Mistake Notebook</h2>
+          <p class="view-subtitle">Questions you got wrong – revise them here</p>
+          <div class="mistakes-list" id="mistakes-list"></div>
+          <button class="btn btn-secondary" id="btn-clear-mistakes">Clear All Mistakes</button>
+        </section>
+
+        <!-- SETTINGS -->
+        <section id="view-settings" class="view">
+          <h2 class="view-title">⚙️ Settings</h2>
+          <div class="settings-panel">
+            <div class="setting-row">
+              <label>Sound Effects</label>
+              <button class="toggle-switch" id="toggle-sfx" data-on="true">ON</button>
+            </div>
+            <div class="setting-row">
+              <label>Background Music</label>
+              <button class="toggle-switch" id="toggle-music" data-on="false">OFF</button>
+            </div>
+            <div class="setting-row">
+              <label>Show Timer in Levels</label>
+              <button class="toggle-switch" id="toggle-timer" data-on="false">OFF</button>
+            </div>
+            <div class="setting-row">
+              <label>Adaptive Difficulty</label>
+              <button class="toggle-switch" id="toggle-adaptive" data-on="true">ON</button>
+            </div>
+            <hr />
+            <button class="btn btn-danger" id="btn-reset-progress">Reset All Progress</button>
+            <p class="warning-text">This will erase all saved data permanently.</p>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ========== MODALS ========== -->
+  <div id="modal-overlay" class="modal-overlay">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Level Complete Modal Content is injected -->
+  <div id="toast" class="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
